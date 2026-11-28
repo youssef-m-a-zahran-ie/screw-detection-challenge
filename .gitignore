@@ -1,0 +1,7 @@
+data/
+sources/
+runs/
+*.cache
+__pycache__/
+.venv/
+yolo11n.pt

@@ -1,0 +1,1342 @@
+[
+ {
+  "image": "b_capture_20260813_115430_0006.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_capture_20260813_115432_0007.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_capture_20260813_115536_0028.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_capture_20260813_115543_0031.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_capture_20260813_115545_0032.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_capture_20260813_115601_0034.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_capture_20260813_115616_0035.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 5
+ },
+ {
+  "image": "b_capture_20260813_115618_0036.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_capture_20260813_115637_0041.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_capture_20260813_115639_0042.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_capture_20260813_115649_0043.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_capture_20260813_115700_0048.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_capture_20260813_115701_0049.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_capture_20260813_115746_0062.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_capture_20260813_115747_0063.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_capture_20260813_115759_0064.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_capture_20260813_115826_0077.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_capture_20260813_115923_0078.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_capture_20260813_115925_0079.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 5
+ },
+ {
+  "image": "b_capture_20260813_115935_0084.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_capture_20260813_115941_0088.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_capture_20260813_115942_0089.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_capture_20260813_115946_0091.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 5
+ },
+ {
+  "image": "b_capture_20260813_115947_0092.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_capture_20260813_120026_0095.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_006.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_007.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_041.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_042.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_043.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_044.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_048.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_049.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_054.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_062.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_063.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_064.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_077.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_078.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_079.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 5
+ },
+ {
+  "image": "b_schraube_084.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_schraube_088.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_089.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_091.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 5
+ },
+ {
+  "image": "b_schraube_092.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_095.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_100.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_101.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 5
+ },
+ {
+  "image": "b_schraube_102.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_103.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_104.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_schraube_105.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_schraube_106.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_107.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_108.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_109.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_110.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_schraube_111.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 5
+ },
+ {
+  "image": "b_schraube_112.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_113.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_schraube_114.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 5
+ },
+ {
+  "image": "b_schraube_115.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_116.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_117.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_schraube_118.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_119.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_160.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_161.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_schraube_162.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_163.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_schraube_164.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_166.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_167.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_168.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_172.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_173.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_174.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_200.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_201.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_202.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 5
+ },
+ {
+  "image": "b_schraube_203.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_schraube_204.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 7
+ },
+ {
+  "image": "b_schraube_205.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_206.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_207.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_208.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_210.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_211.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_schraube_212.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 8
+ },
+ {
+  "image": "b_schraube_213.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_schraube_214.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 6
+ },
+ {
+  "image": "b_schraube_215.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_216.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 6
+ },
+ {
+  "image": "b_schraube_217.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_schraube_218.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 5
+ },
+ {
+  "image": "b_schraube_219.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 5
+ },
+ {
+  "image": "b_schraube_220.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 5
+ },
+ {
+  "image": "b_schraube_221.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_schraube_222.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_223.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_224.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_225.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_226.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 5
+ },
+ {
+  "image": "b_schraube_227.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 7
+ },
+ {
+  "image": "b_schraube_228.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_schraube_229.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 5
+ },
+ {
+  "image": "b_schraube_230.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 7
+ },
+ {
+  "image": "b_schraube_231.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 6
+ },
+ {
+  "image": "b_schraube_232.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 5
+ },
+ {
+  "image": "b_schraube_233.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 5
+ },
+ {
+  "image": "b_schraube_234.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_235.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_236.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_237.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_238.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_239.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_241.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_242.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_243.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_244.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_245.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_246.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_247.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_schraube_248.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_249.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_250.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 6
+ },
+ {
+  "image": "b_ver_schraube_000.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 8
+ },
+ {
+  "image": "b_ver_schraube_001.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 11
+ },
+ {
+  "image": "b_ver_schraube_002.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 5
+ },
+ {
+  "image": "b_ver_schraube_003.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_ver_schraube_004.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_ver_schraube_005.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_ver_schraube_006.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_ver_schraube_007.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_ver_schraube_008.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_ver_schraube_009.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 7
+ },
+ {
+  "image": "b_ver_schraube_010.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_ver_schraube_011.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_ver_schraube_012.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_ver_schraube_013.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_ver_schraube_014.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_ver_schraube_015.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_ver_schraube_016.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 8
+ },
+ {
+  "image": "b_ver_schraube_017.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 8
+ },
+ {
+  "image": "b_ver_schraube_018.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 7
+ },
+ {
+  "image": "b_ver_schraube_019.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_ver_schraube_020.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 5
+ },
+ {
+  "image": "b_ver_schraube_021.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_ver_schraube_022.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_ver_schraube_023.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_ver_schraube_024.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_ver_schraube_025.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_ver_schraube_026.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_ver_schraube_027.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_ver_schraube_029.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_ver_schraube_033.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_ver_schraube_034.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_ver_schraube_035.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_ver_schraube_037.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_ver_schraube_038.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_ver_schraube_039.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_ver_schraube_040.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 7
+ },
+ {
+  "image": "b_ver_schraube_041.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 8
+ },
+ {
+  "image": "b_ver_schraube_042.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 8
+ },
+ {
+  "image": "b_ver_schraube_043.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 7
+ },
+ {
+  "image": "b_ver_schraube_044.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 10
+ },
+ {
+  "image": "b_ver_schraube_045.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 9
+ },
+ {
+  "image": "b_ver_schraube_046.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 8
+ },
+ {
+  "image": "b_ver_schraube_047.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 6
+ },
+ {
+  "image": "b_ver_schraube_048.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_ver_schraube_049.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_ver_schraube_050.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_ver_schraube_051.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_ver_schraube_055.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_ver_schraube_056.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_ver_schraube_057.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 7
+ },
+ {
+  "image": "b_ver_schraube_058.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 8
+ },
+ {
+  "image": "b_ver_schraube_059.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 6
+ },
+ {
+  "image": "b_ver_schraube_060.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_ver_schraube_061.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_ver_schraube_062.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_ver_schraube_063.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_ver_schraube_064.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_ver_schraube_065.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 6
+ },
+ {
+  "image": "b_ver_schraube_066.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 5
+ },
+ {
+  "image": "b_ver_schraube_067.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 6
+ },
+ {
+  "image": "b_ver_schraube_068.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_ver_schraube_069.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_ver_schraube_070.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_ver_schraube_071.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_ver_schraube_072.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_ver_schraube_073.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 8
+ },
+ {
+  "image": "b_ver_schraube_074.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 9
+ },
+ {
+  "image": "b_ver_schraube_075.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 7
+ },
+ {
+  "image": "b_ver_schraube_076.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 7
+ },
+ {
+  "image": "b_ver_schraube_077.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 8
+ },
+ {
+  "image": "b_ver_schraube_078.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 10
+ },
+ {
+  "image": "b_ver_schraube_079.jpg",
+  "split": "train",
+  "uncovered_confident_preds": 7
+ },
+ {
+  "image": "b_capture_20260813_115540_0029.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_capture_20260813_115542_0030.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_capture_20260813_115650_0044.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_capture_20260813_115713_0054.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_capture_20260813_115817_0074.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_028.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_029.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_030.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_031.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_032.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_034.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_035.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 5
+ },
+ {
+  "image": "b_schraube_036.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_121.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_schraube_122.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_schraube_123.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 6
+ },
+ {
+  "image": "b_schraube_124.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_schraube_125.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_126.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_127.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 6
+ },
+ {
+  "image": "b_schraube_129.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_130.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_schraube_131.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 5
+ },
+ {
+  "image": "b_schraube_132.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 5
+ },
+ {
+  "image": "b_schraube_133.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 5
+ },
+ {
+  "image": "b_schraube_134.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 6
+ },
+ {
+  "image": "b_schraube_135.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 5
+ },
+ {
+  "image": "b_schraube_136.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_137.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_138.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_139.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_140.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_schraube_141.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_142.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_143.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_144.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_145.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_146.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_147.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_148.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_149.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_150.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_151.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_152.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_153.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_154.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_155.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_156.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_157.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_158.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_159.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_181.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 1
+ },
+ {
+  "image": "b_schraube_182.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 2
+ },
+ {
+  "image": "b_schraube_183.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_184.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_schraube_185.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_186.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 8
+ },
+ {
+  "image": "b_schraube_187.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_schraube_188.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 5
+ },
+ {
+  "image": "b_schraube_189.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 6
+ },
+ {
+  "image": "b_schraube_190.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 7
+ },
+ {
+  "image": "b_schraube_191.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 5
+ },
+ {
+  "image": "b_schraube_192.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_193.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 5
+ },
+ {
+  "image": "b_schraube_194.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_schraube_195.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 4
+ },
+ {
+  "image": "b_schraube_196.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 3
+ },
+ {
+  "image": "b_schraube_197.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 5
+ },
+ {
+  "image": "b_schraube_198.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 5
+ },
+ {
+  "image": "b_schraube_199.jpg",
+  "split": "val",
+  "uncovered_confident_preds": 1
+ }
+]

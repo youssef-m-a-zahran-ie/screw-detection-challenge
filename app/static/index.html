@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screw detector</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 20px; background: #f4f5f7; color: #1a1e23; }
+  h1 { margin: 0 0 4px; font-size: 24px; }
+  .sub { color: #5a626c; margin: 0 0 16px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; background: #fff; border: 1px solid #d9dde2; border-radius: 8px; padding: 12px 14px; }
+  .bar label { font-size: 14px; color: #5a626c; }
+  button { font: inherit; padding: 8px 14px; border-radius: 6px; border: 1px solid #c2550c; background: #c2550c; color: #fff; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  #summary { margin: 14px 0; font-size: 15px; }
+  #summary b { font-variant-numeric: tabular-nums; }
+  #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .card { background: #fff; border: 1px solid #d9dde2; border-radius: 8px; overflow: hidden; }
+  .card canvas { width: 100%; display: block; cursor: zoom-in; background: #222; }
+  .card .meta { padding: 10px 12px; font-size: 14px; line-height: 1.5; }
+  .card .name { font-weight: 600; word-break: break-all; }
+  .big { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .muted { color: #5a626c; font-size: 12.5px; }
+  .err { color: #b00020; }
+  #modal { position: fixed; inset: 0; background: rgba(0,0,0,.88); display: none; overflow: auto; z-index: 10; }
+  #modal.open { display: block; }
+  #modal canvas { display: block; margin: 0 auto; max-width: none; cursor: zoom-out; }
+  #modal .hint { position: fixed; top: 10px; right: 16px; color: #fff; font-size: 14px; background: rgba(0,0,0,.6); padding: 4px 10px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<h1>Screw detector</h1>
+<p class="sub">YOLO11n fine-tuned on machine screws, running locally with ONNX Runtime on CPU.</p>
+
+<div class="bar">
+  <input id="files" type="file" accept="image/jpeg,image/png" multiple>
+  <button id="run" disabled>Detect screws</button>
+  <label>Confidence ≥ <input id="conf" type="number" min="0.05" max="0.95" step="0.05" value="0.35" style="width:64px"></label>
+  <span id="status" class="muted"></span>
+</div>
+
+<div id="summary"></div>
+<div id="grid"></div>
+
+<div id="modal"><span class="hint">Click or press Esc to close · scroll to pan</span><canvas id="bigCanvas"></canvas></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const filesEl = $('files'), runBtn = $('run'), grid = $('grid'), summary = $('summary');
+filesEl.addEventListener('change', () => { runBtn.disabled = !filesEl.files.length; });
+
+function draw(canvas, bitmap, dets, maxW) {
+  const scale = maxW ? Math.min(1, maxW / bitmap.width) : 1;
+  const W = Math.round(bitmap.width * scale), H = Math.round(bitmap.height * scale);
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(bitmap, 0, 0, W, H);
+  const lw = Math.max(2, Math.round(Math.max(W, H) / 400));
+  const fs = Math.max(12, Math.round(Math.max(W, H) / 70));
+  ctx.font = `bold ${fs}px system-ui, sans-serif`;
+  ctx.textBaseline = 'top';
+  for (const d of dets) {
+    const [x1, y1, x2, y2] = d.box_norm;
+    const x = x1 * W, y = y1 * H, w = (x2 - x1) * W, h = (y2 - y1) * H;
+    // dark outer + bright inner stroke: readable on light and dark backgrounds
+    ctx.lineWidth = lw * 2.2; ctx.strokeStyle = '#000'; ctx.strokeRect(x, y, w, h);
+    ctx.lineWidth = lw; ctx.strokeStyle = '#ffe600'; ctx.strokeRect(x, y, w, h);
+    const label = `screw ${d.score.toFixed(2)}`;
+    const tw = ctx.measureText(label).width + 8, th = fs + 6;
+    const ly = y - th >= 0 ? y - th : y + h;
+    ctx.fillStyle = 'rgba(0,0,0,0.8)'; ctx.fillRect(x, ly, tw, th);
+    ctx.fillStyle = '#ffe600'; ctx.fillText(label, x + 4, ly + 3);
+  }
+}
+
+function openBig(bitmap, dets) {
+  draw($('bigCanvas'), bitmap, dets, null);
+  $('modal').classList.add('open');
+}
+$('modal').addEventListener('click', () => $('modal').classList.remove('open'));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('modal').classList.remove('open'); });
+
+runBtn.addEventListener('click', async () => {
+  const files = [...filesEl.files];
+  grid.innerHTML = ''; summary.innerHTML = '';
+  runBtn.disabled = true;
+  const times = [];
+  for (let i = 0; i < files.length; i++) {
+    const f = files[i];
+    $('status').textContent = `Processing ${i + 1} / ${files.length}…`;
+    const card = document.createElement('div'); card.className = 'card';
+    const canvas = document.createElement('canvas');
+    const meta = document.createElement('div'); meta.className = 'meta';
+    meta.innerHTML = `<div class="name">${f.name.replace(/[<>&]/g, '')}</div><div class="muted">working…</div>`;
+    card.append(canvas, meta); grid.append(card);
+    try {
+      const fd = new FormData(); fd.append('file', f);
+      const res = await fetch(`/api/detect?conf=${encodeURIComponent($('conf').value)}`, { method: 'POST', body: fd });
+      if (!res.ok) throw new Error((await res.json()).detail || res.statusText);
+      const r = await res.json();
+      const bitmap = await createImageBitmap(f, { imageOrientation: 'from-image' });
+      draw(canvas, bitmap, r.detections, 900);
+      canvas.title = 'Click to enlarge';
+      canvas.addEventListener('click', () => openBig(bitmap, r.detections));
+      const t = r.timings;
+      times.push(t.total_ms);
+      meta.innerHTML = `<div class="name">${f.name.replace(/[<>&]/g, '')}</div>
+        <div><span class="big">${r.count}</span> screw${r.count === 1 ? '' : 's'} detected</div>
+        <div>Inference time: <span class="big">${t.total_ms.toFixed(0)} ms</span>${i === 0 && files.length > 1 ? ' <span class="muted">(warm-up, not in average)</span>' : ''}</div>
+        <div class="muted">decode ${t.decode_ms} · resize ${t.preprocess_ms} · model ${t.model_ms} · NMS ${t.postprocess_ms} ms</div>`;
+    } catch (e) {
+      meta.innerHTML += `<div class="err">Error: ${String(e.message).replace(/[<>&]/g, '')}</div>`;
+    }
+    updateSummary(times, files.length);
+  }
+  $('status').textContent = 'Done.';
+  runBtn.disabled = false;
+});
+
+function updateSummary(times, n) {
+  if (!times.length) return;
+  const rest = times.slice(1);
+  const avg = rest.length ? rest.reduce((a, b) => a + b, 0) / rest.length : null;
+  summary.innerHTML = `Images processed: <b>${times.length}</b> / ${n}` +
+    (avg !== null ? ` · Average inference time (first image excluded as warm-up): <b>${avg.toFixed(0)} ms</b>` :
+     ` · Upload 2+ images to see the average (the first one is excluded as warm-up).`);
+}
+</script>
+</body>
+</html>
