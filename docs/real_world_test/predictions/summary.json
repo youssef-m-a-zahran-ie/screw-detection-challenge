@@ -1,0 +1,32 @@
+{
+ "01_soviet_screws_coin.jpg": {
+  "detections": 0,
+  "scores": []
+ },
+ "02_assortment_wood.jpg": {
+  "detections": 0,
+  "scores": []
+ },
+ "03_socket_cap_single.jpg": {
+  "detections": 1,
+  "scores": [
+   0.637
+  ]
+ },
+ "04_bolt_nut_woodscrew.jpg": {
+  "detections": 1,
+  "scores": [
+   0.367
+  ]
+ },
+ "05_furniture_fittings.jpg": {
+  "detections": 5,
+  "scores": [
+   0.84,
+   0.703,
+   0.473,
+   0.443,
+   0.362
+  ]
+ }
+}

@@ -16,7 +16,27 @@ docker run --rm -p 8000:8000 \
   submission
 ```
 
-Then open http://localhost:8000. The app is ready in about 2 seconds after start.
+The app is ready about 2 seconds after start.
+
+**Important:** with `--network=none`, Docker gives the container no network interface, so `-p 8000:8000` cannot publish the port and http://localhost:8000 is not reachable from the browser.
+To use the page, run the same command without that one flag:
+
+```bash
+docker run --rm -p 8000:8000 --cpus=2 --memory=1g --memory-swap=1g submission
+```
+
+Then open http://localhost:8000.
+
+### Offline check (keeps `--network=none`)
+
+The app needs no network: the weights are inside the image and nothing is downloaded at startup. To confirm it while the brief's exact command is running, query it from inside the container:
+
+```bash
+docker exec $(docker ps -q --filter ancestor=submission) \
+  python -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8000/health').read().decode())"
+```
+
+It prints the model name, its size and the input size.
 
 1. Pick one or several images (JPEG or PNG, up to 12 MP) and press **Detect screws**.
 2. Each image shows a box around every detected screw with its confidence (`screw 0.91`), the screw count and the inference time in ms.
@@ -27,6 +47,10 @@ The confidence threshold can be changed on the page. The default is 0.35.
 
 **What "inference time" means here:** it covers everything after the upload has arrived: JPEG/PNG decode, resize, the model, and NMS.
 The page also shows the time of each step.
+
+## Results in one line
+
+Validation mAP@0.5 0.96 (precision 0.94, recall 0.95), about 115 ms per 12 MP JPEG on 2 CPU cores, 10.7 MB model, about 220 MB peak memory. Details and limits in [WRITEUP.md](WRITEUP.md).
 
 ## Repository layout
 
@@ -46,6 +70,7 @@ The page also shows the time of each step.
 | `training/export.py` | Export to ONNX |
 | `training/evaluate.py` | Precision, recall, mAP@0.5 on the validation split, using the ONNX file |
 | `training/failure_cases.py` | Saves the validation images with the most errors to `docs/failures/` |
+| `training/ood_test.py` | Runs the shipped model on the 5 unseen Wikimedia photos in `docs/real_world_test/` |
 | `benchmark.py` | Average latency and peak memory over a folder of images |
 | `docs/` | Metrics, training curves, failure-case images, an out-of-distribution test on 5 Wikimedia photos |
 
@@ -59,7 +84,7 @@ bash training/get_data.sh                                   # -> data/screws (10
 python training/train.py --data data/d1only/data.yaml --epochs 12 --name labeler_d1   # helper model (or reuse models/labeler_d1.pt)
 python training/fix_head_boxes.py --labeler models/labeler_d1.pt   # widen head-only boxes in source B
 python training/flag_incomplete.py                          # move source-B images with unlabelled screws out
-python training/train.py --epochs 25 --imgsz 640 --batch 8 --name screw_y11n          # CPU ok, GPU faster (--device 0)
+python training/train.py --epochs 14 --imgsz 640 --batch 8 --name screw_y11n          # CPU ok, GPU faster (--device 0)
 python training/export.py --weights runs/detect/runs/screw_y11n/weights/best.pt
 python training/evaluate.py
 python training/failure_cases.py
@@ -67,6 +92,8 @@ python benchmark.py --images data/screws/images/val
 ```
 
 `get_data.sh` also builds `data/d1only` (source A only) for the labeler.
+
+How the shipped model was actually trained: 2 epochs from COCO-pretrained `yolo11n.pt`, then the run was interrupted and continued for 12 more epochs from that checkpoint (`--weights last.pt --epochs 12`, close-mosaic for the last 3), on 2 CPU cores. A single 14-epoch run reproduces it closely.
 
 ## Data and licences
 
