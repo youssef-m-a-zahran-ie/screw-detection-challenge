@@ -12,4 +12,6 @@ Built by the scripts on `main` (`training/get_data.sh`, `fix_head_boxes.py`, `fl
 | e_ | Screw - Nut - Washer v1 (Roboflow Universe, alexiss-workspace-fznnn), random subset of 1,050 images | CC BY 4.0 |
 | f_ | Screws and nuts v1 (Roboflow Universe, zians-workspace) | CC BY 4.0 |
 
+| s_ | Synthetic copy-paste images (`make_synthetic.py`): screws, nuts and washers cut out of C, D and F and pasted on new backgrounds, catalog rows and close-ups. Training split only | derived from the above |
+
 Only screws and bolts are labelled. Nuts, washers and other parts are left unlabelled on purpose, so the model learns they are not screws.
