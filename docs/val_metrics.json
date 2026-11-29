@@ -1,30 +1,51 @@
 {
   "all": {
-    "images": 171,
-    "precision": 0.942,
-    "recall": 0.947,
-    "mAP50": 0.96,
-    "mAP50_95": 0.663
+    "images": 539,
+    "precision": 0.95,
+    "recall": 0.93,
+    "mAP50": 0.961,
+    "mAP50_95": 0.727
   },
   "A_counting_screws": {
     "images": 117,
-    "precision": 0.945,
-    "recall": 0.988,
-    "mAP50": 0.98,
-    "mAP50_95": 0.69
+    "precision": 0.951,
+    "recall": 0.985,
+    "mAP50": 0.981,
+    "mAP50_95": 0.729
   },
   "B_screwdetect": {
     "images": 29,
-    "precision": 0.963,
-    "recall": 0.961,
-    "mAP50": 0.971,
-    "mAP50_95": 0.742
+    "precision": 0.979,
+    "recall": 0.972,
+    "mAP50": 0.977,
+    "mAP50_95": 0.801
   },
   "C_bolts_washers": {
     "images": 25,
-    "precision": 0.906,
-    "recall": 0.806,
-    "mAP50": 0.853,
-    "mAP50_95": 0.516
+    "precision": 0.935,
+    "recall": 0.827,
+    "mAP50": 0.881,
+    "mAP50_95": 0.617
+  },
+  "D_screw_nut_bolt": {
+    "images": 200,
+    "precision": 0.957,
+    "recall": 0.902,
+    "mAP50": 0.953,
+    "mAP50_95": 0.755
+  },
+  "E_screw_nut_washer": {
+    "images": 150,
+    "precision": 0.949,
+    "recall": 0.918,
+    "mAP50": 0.964,
+    "mAP50_95": 0.725
+  },
+  "F_screws_and_nuts": {
+    "images": 18,
+    "precision": 0.964,
+    "recall": 0.946,
+    "mAP50": 0.95,
+    "mAP50_95": 0.555
   }
 }

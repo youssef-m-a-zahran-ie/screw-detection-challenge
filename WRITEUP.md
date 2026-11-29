@@ -7,131 +7,145 @@
 | Model | YOLO11n, fine-tuned, ONNX FP32, 640×640 input | |
 | Model file | **10.7 MB** | ≤ 25 MB |
 | Inference time, 12 MP JPEG | **≈115 ms** average (decode + resize + model + NMS), 2 x86 cores | ≤ 500 ms |
-| Inference time, 12 MP PNG | **≈345 ms** (PNG decoding alone is most of it) | ≤ 500 ms |
-| Peak memory of the server | **≈220 MB** | 1 GB |
+| Inference time, 12 MP PNG | **≈350–390 ms** (PNG decoding is most of it) | ≤ 500 ms |
+| Peak memory of the server | **≈220 MB** (≈300 MB for 12 MP PNG) | 1 GB |
 | Startup to ready | **≈1.6 s** | ≤ 30 s |
-| Validation (171 held-out images, 1,469 screws) | precision 0.94, recall 0.95, **mAP@0.5 0.96** | |
+| Validation (539 held-out images, 3,655 screws, many nuts and washers) | precision 0.95, recall 0.93, **mAP@0.5 0.96** | |
 | `linux/arm64` build | Built with `docker build --platform linux/arm64` and run with the brief's exact `docker run` limits | |
 
-The validation numbers are high, but they come from the same three public sources as the training data.
-On 5 unseen Wikimedia photos (product shots, close-ups) the model does much worse (section 4).
-That gap is the honest headline: **the main risk on the hidden set is generalisation, not speed or memory.**
+**Version 2 (this version).** The first submission (v1) was tested on a photo of machine screws mixed with hex nuts on a black surface. It found **none** of the ~10 screws and boxed a nut. The reason was the data, not the code: none of the v1 training sources had many nuts or washers labelled as "not a screw". v2 adds three datasets full of nuts and washers (left unlabelled, so they act as negatives) and lying screws on plain backgrounds, and trains longer on a GPU. On that same photo v2 finds 10 of ~10 screws and boxes no nut. On the new, harder validation set v1 scores mAP@0.5 0.51 and v2 0.96 (section 4).
 
 ## 1. Model choice
 
 **Picked: YOLO11n (Ultralytics), COCO-pretrained, fine-tuned for one class.**
 
 * 2.6 M parameters, 10.7 MB in FP32. The model step takes about 60 ms on 2 CPU cores at 640×640, which leaves most of the 500 ms budget for decoding a 12 MP photo.
-* Anchor-free, and the training pipeline has strong augmentation built in (mosaic, scale, flips, HSV). That matters with a few hundred images.
+* Anchor-free, with strong built-in augmentation (mosaic, scale, flips, HSV). That matters with a few thousand images.
 * It exports cleanly to ONNX, so the app needs only ONNX Runtime, NumPy and Pillow. PyTorch is not in the image, which keeps it small and fast to start.
 
 **Rejected:**
 
-* **YOLO11s / YOLOv8s:** about 3× the compute and 2× the file. It would still fit 500 ms for JPEG, but not with margin for PNG, tiling or a slower reviewer machine. I chose margin.
-* **SSD-MobileNet / NanoDet:** faster, but weaker on small objects, and the training tooling would have cost time I did not have.
+* **YOLO11s / YOLOv8s:** about 3× the compute and 2× the file. It would still fit for JPEG, but not with margin for 12 MP PNG (already ~390 ms) or a slower machine.
+* **SSD-MobileNet / NanoDet:** faster, but weaker on small objects, and the training tooling would have cost time.
 * **RT-DETR:** too heavy for 2 CPUs.
 
 ## 2. Data
 
-I could not take my own photos in time. All data comes from three public datasets whose licences allow this use (links and pinned commits in the README):
+I could not take my own photos in time. All data comes from six public datasets whose licences allow this use (links in the README; the exact merged set is on the `dataset` branch):
 
 | Source | Images (train / val) | Screws labelled | What it adds |
 | --- | --- | --- | --- |
-| A. Counting Screws (CC BY 4.0) | 270 / 117 | 3,519 | Many machine screws in a tray, top-down, whole-screw boxes |
-| B. ScrewDetect (MIT) | 134 / 29 (of 431) | 649 | Socket-cap screws M4 to M16 on desks, next to washers, nuts, eye bolts, glasses |
-| C. bolts-washers (MIT) | 225 / 25 | 2,815 | 1920×1080 photos of screws and bolts on tables, with washers and bottles: closest to the brief |
+| A. Counting Screws (CC BY 4.0) | 270 / 117 | 3,519 | Many machine screws in a tray, top-down |
+| B. ScrewDetect (MIT), cleaned | 134 / 29 | 649 | Socket-cap screws M4 to M16 on desks, with washers, nuts, eye bolts |
+| C. bolts-washers (MIT) | 225 / 25 | 2,815 | 1920×1080 photos of screws and bolts on tables, with washers and bottles |
+| D. screw-nut-bolt (CC BY 4.0) **new** | 1,100 / 200 | 12,893 | Bolts and screws lying on a white surface, and piles of hex nuts and washers |
+| E. Screw - Nut - Washer (CC BY 4.0) **new**, random 1,050-image subset | 898 / 150 | 2,219 | Close-ups of single screws, nuts and washers on many backgrounds |
+| F. Screws and nuts (CC BY 4.0) **new** | 123 / 18 | 1,550 | Socket-cap screws lying next to hex nuts in a dark tray |
 
-**Cleaning and labelling (about 1.5 hours).** I did not draw boxes by hand. The work went into checking and repairing labels:
+**What I did to the labels (no boxes drawn by hand):**
 
-1. **Class merge.** B has two classes (new / rusted screw) and C has Bolt / Bottle / Washer. Every screw or bolt became `screw`. Washers and bottles were removed from the labels, so they stay in the images as unlabelled look-alikes the model must learn to ignore.
-2. **Polygons to boxes.** C stores polygons; each became its enclosing box. Boxes larger than 60 % of the image (broken polygons in rotated copies) were dropped.
-3. **Head-only boxes in B.** Many screws lying on their side in B are boxed only at the head, while A, C and the brief box the whole screw. I trained a helper model on A only (`models/labeler_d1.pt`, mAP@0.5 0.97 on A's validation). Where a B head box lies inside a helper prediction that is at least 1.5× larger, the head box was widened to that prediction. 193 of 1,858 boxes were widened and 6 duplicates removed (`training/fix_head_boxes.py`; before/after sample in `docs/relabel_samples.jpg`). Some widenings are wrong (two touching screws merged into one box), so this step is a partial fix, not a clean relabel.
-4. **Unlabelled screws in B.** Some B images show screws with no box. Training on them teaches the model to ignore real screws. The helper model flagged every B image where it saw a confident screw (≥ 0.5) that no label covered; those 268 images were left out (`training/flag_incomplete.py`, list in `docs/dropped_incomplete.json`). This is deliberately aggressive: the helper also fires on hose clamps and eye bolts, so some good images were lost. A missing label does more harm than a missing image.
+1. **One class.** Every screw or bolt became `screw`. Nuts, washers, bottles and other parts were removed from the labels, so they stay in the images as unlabelled look-alikes. D and F alone contain thousands of nuts and washers.
+2. **Polygons to boxes.** C, D and E store polygons; each became its enclosing box. Broken polygons (larger than 60–90 % of the image) were dropped.
+3. **Head-only boxes in B.** Screws lying on their side in B were often boxed only at the head. A helper model trained on A (`models/labeler_d1.pt`) widened those head boxes to the whole screw where it clearly could; 193 of 1,858 boxes changed (`training/fix_head_boxes.py`, sample in `docs/relabel_samples.jpg`).
+4. **Unlabelled screws in B.** B images where the helper saw a confident screw with no label were left out (268 of 431), because a missing label teaches the model to ignore real screws (`training/flag_incomplete.py`).
 
-The helper model's output was checked by the AI assistant on sample sheets, **not by a person**, so this does not count as the auto-labelling bonus. It is reported as a label-repair step.
+The helper model's output was checked by the AI assistant on sample sheets, not by a person, so this is reported as label repair, not as the auto-labelling bonus.
 
-**Split without leakage.** A and C keep the split they were published with (valid + test become validation; C's Roboflow augmentations exist only in its training split). B is split by blocks of 20 consecutive frames, so near-identical neighbouring frames never land on both sides.
+**Leakage-safe split.** Sources with their own valid/test split keep it. Sources without one (B, D) are sorted by file name (capture order) and split in blocks of 20 consecutive frames, so near-identical frames never land on both sides.
+
+**Not in the data:** nails, paper clips, pens, keys and coins as negatives, and phone photos from 30–100 cm of a real desk. That is the next gap (section 6).
 
 ## 3. Fitting the budget
 
 | Step | What I did | Cost / gain (measured on 2 x86 cores) |
 | --- | --- | --- |
 | Model size | nano instead of small | Model step ≈60 ms; about 3× less compute than "s" |
-| Input size | 640×640 letterbox | 416–512 would be ~2× faster but loses screws photographed from 100 cm; 640 fits, so it stays |
+| Input size | 640×640 letterbox | 416–512 would be ~2× faster but loses small screws photographed from 100 cm; 640 fits, so it stays |
 | Runtime | ONNX Runtime CPU, 2 intra-op threads, full graph optimisation, NMS in NumPy | No PyTorch in the image; startup ≈1.6 s; peak RSS ≈220 MB |
-| JPEG decode | Pillow `draft()` decodes a 12 MP JPEG directly at 1/2–1/8 scale | 12 MP JPEG decode ≈30–45 ms instead of ≈250 ms for a full decode plus resize |
-| PNG decode | PNG has no draft mode; integer `reduce()` before the final resize | 12 MP PNG still ≈250 ms to decode: PNG is the slow path, but stays under 500 ms in total |
+| JPEG decode | Pillow `draft()` decodes a 12 MP JPEG directly at 1/2–1/8 scale | ≈30–45 ms instead of ≈250 ms for a full decode plus resize |
+| PNG decode | PNG has no draft mode; integer `reduce()` before the final resize | 12 MP PNG still ≈250–300 ms to decode: the slow path, but under 500 ms in total |
 | Warm-up | One dummy inference at startup | The first user image is not penalised |
 | Concurrency | One worker, one image at a time behind a lock | Timings stay honest on 2 cores and memory stays flat |
-| Quantisation | Not done (out of time). FP32 already fits with 4× margin for JPEG | |
+| Training | v1 on 2 CPU cores (14 epochs); v2 on a free Colab T4 GPU (60 epochs, 35 min) | Training hardware does not change the shipped file: same architecture, same size, same speed |
+| Quantisation | Not done. FP32 already fits with 4× margin for JPEG | |
 
-**What the page reports as inference time:** for each image, the time from "upload received" to "detections ready" (decode + resize + model + NMS). Upload and drawing are not counted. The breakdown is shown under each image. With several images the page shows the average with the first left out.
+**What the page reports as inference time:** for each image, the time from "upload received" to "detections ready" (decode + resize + model + NMS). Upload and drawing are not counted. With several images the page shows the average with the first left out.
 
 ## 4. Results
 
-**Validation set** (the ONNX file as shipped, IoU 0.5, `training/evaluate.py`):
+**Validation set** (the ONNX file as shipped, IoU 0.5, `training/evaluate.py`). Same 539 images for both versions:
 
-| Subset | Images | Precision | Recall | mAP@0.5 | mAP@0.5:0.95 |
+| Subset | Images | v2 precision | v2 recall | **v2 mAP@0.5** | v1 mAP@0.5 |
 | --- | --- | --- | --- | --- | --- |
-| All | 171 | 0.942 | 0.947 | **0.960** | 0.663 |
-| A. Counting Screws | 117 | 0.945 | 0.988 | 0.980 | 0.690 |
-| B. ScrewDetect | 29 | 0.963 | 0.961 | 0.971 | 0.742 |
-| C. bolts-washers (tables, closest to the brief) | 25 | 0.906 | 0.806 | 0.853 | 0.516 |
+| All | 539 | 0.950 | 0.930 | **0.961** | 0.512 |
+| A. Counting Screws | 117 | 0.951 | 0.985 | 0.981 | 0.980 |
+| B. ScrewDetect | 29 | 0.979 | 0.972 | 0.977 | 0.971 |
+| C. bolts-washers (tables) | 25 | 0.935 | 0.827 | 0.881 | 0.853 |
+| D. screw-nut-bolt (nuts and bolts) | 200 | 0.957 | 0.902 | 0.953 | 0.219 |
+| E. screw-nut-washer (close-ups) | 150 | 0.949 | 0.918 | 0.964 | 0.015 |
+| F. screws and nuts (dark tray) | 18 | 0.964 | 0.946 | 0.950 | 0.101 |
 
-At the app's default threshold (conf 0.35): 1,407 correct, 102 false positives, 62 missed → precision 0.93, recall 0.96 (`docs/failures/summary.json`).
-Training curves: `docs/results.png`. Precision-recall curve: `docs/PR_curve.png`.
+v2 keeps v1's accuracy on the old sources and fixes the new ones, where v1 mistook nuts and washers for screws. At the app's default threshold (conf 0.35): 3,423 correct, 215 false positives, 232 missed → precision 0.94, recall 0.94 (`docs/failures/summary.json`). mAP@0.5:0.95 is 0.73: boxes are found reliably, but their edges are less exact, mostly on long screws at an angle.
 
-**Speed and memory** (`benchmark.py` and the running server; 2-core x86-64 Linux, Python 3.13, ONNX Runtime 1.20.1, same pinned packages as the image):
+Training curves: `docs/results.csv`. Precision-recall curve: `docs/PR_curve.png`.
+
+**Speed and memory** (`benchmark.py` and the running server; 2-core x86-64 Linux, same pinned packages as the image):
 
 | Input | Mean time per image (first excluded) | Peak RSS |
 | --- | --- | --- |
-| 12 MP JPEG (4000×3000), through the HTTP server | 115 ms (decode 35, resize 19, model 62, NMS 1) | 219 MB |
-| 12 MP PNG | 344 ms | 297 MB |
-| Validation images (≤ 1280 px) | 72 ms | 171 MB |
+| 12 MP JPEG (4000×3000), through the HTTP server | ≈115 ms (decode ≈35, resize ≈19, model ≈60, NMS ≈1) | ≈220 MB |
+| 12 MP PNG | ≈350–390 ms (max seen 434 ms) | ≈300 MB |
+| Validation images (≤ 1280 px) | ≈72 ms | ≈170 MB |
 
-The Docker image was also built for `linux/arm64` and run with the brief's exact `docker run` line on an x86 Windows PC (Docker Desktop, emulated with QEMU). It started, served the page and returned correct detections. Times under emulation are about 50× slower and say nothing about real ARM speed. On an Apple M2 the times should be at or below the x86 numbers above.
+The Docker image was built for `linux/arm64` and run with the brief's exact `docker run` line on an x86 Windows PC (Docker Desktop, emulated with QEMU). It started, served the page and returned detections. Times under emulation are about 50× slower and say nothing about real ARM speed; on an Apple M2 they should be at or below the x86 numbers above.
 
-Note on the run command: with `--network=none` Docker gives the container no network interface at all, so `-p 8000:8000` cannot publish the port and the browser cannot reach it. To use the page, run the same command without `--network=none`. To check that the app works offline, keep `--network=none` and query it from inside the container (README, "Offline check").
+Note on the run command: with `--network=none` Docker gives the container no network interface, so `-p 8000:8000` cannot publish the port and the browser cannot reach the page. To use the page, run the same command without `--network=none`. To check offline operation, keep `--network=none` and query the app from inside the container (README, "Offline check").
+
+**Photo of screws mixed with nuts on black** (a product photo, not committed to the repo because of its copyright):
+
+| | Screws found (of ~10) | Boxes on nuts |
+| --- | --- | --- |
+| v1 | 0 | 1 |
+| v2 | 10 (plus one small extra box on a partly hidden head) | 0 |
 
 **Out-of-distribution check on 5 unseen Wikimedia photos** (`docs/real_world_test/`, conf 0.35, annotated outputs in `predictions/`):
 
-| Photo | Machine screws | Detected | Notes |
+| Photo | Machine screws | v1 | v2 |
 | --- | --- | --- | --- |
-| 7 long slotted screws and a coin on white paper | 7 | 0 | All missed. Best score 0.32. |
-| 3 hex bolts and 2 pan-head screws on a wooden board, with washers and a threaded rod | 5 | 0 | All missed. |
-| One socket-cap M6, close-up | 1 | 1 (0.64) | Correct. |
-| Hex bolt with nut, and a pointed wood screw | 1 | 1 (0.37) | Box on the nut, not the bolt: 1 false positive, 1 miss. |
-| Wood screws, a nail and furniture fittings | ~2 | 5 | 2 plausible hits on the small machine-screw-like parts; 3 false positives, 2 of them on round plastic caps. |
+| 7 long slotted screws and a coin | 7 | 0 found | 4 boxes covering 6 screws (two boxes each cover a touching pair); coin ignored |
+| 3 hex bolts and 2 pan-head screws on wood, with 2 washers and a threaded rod | 5 | 0 found | 3 found (both pan-heads, one hex bolt); washers and rod ignored |
+| One socket-cap M6, close-up | 1 | 1 | 1, but the box covers only the thread |
+| Hex bolt with nut, and a pointed wood screw | 1 | 1 box, on the nut | 1 box, on the bolt's head (not the whole bolt); nut ignored |
+| Wood screws, a nail and furniture fittings | ~2 | 3 false positives | 2 plastic caps and the nail still boxed |
 
-Out of distribution the model is far from its validation score: it misses long, thin screws lying flat on plain backgrounds and large close-ups, and fires on round "head-like" objects (caps, nuts). None of the three training sources has that kind of picture.
+Out of distribution v2 is clearly better than v1, but still far from its validation score: very large close-ups get partial boxes, touching screws merge, and round plastic caps and a nail still fire.
 
 ## 5. Failure cases
 
-`docs/failures/` holds the validation images with the most errors (green = label, yellow = correct, red = false positive, magenta = missed). The patterns, here and in the out-of-distribution photos:
+`docs/failures/` holds the validation images with the most errors (green = label, yellow = correct, red = false positive, magenta = missed). The patterns:
 
-1. **Very small screws in wide shots.** C's photos show a whole table from ~1.5–2 m. After resizing 1920×1080 to 640, a short screw is 10–15 px and is often missed. This is the main reason C scores lowest.
-2. **Piles of touching screws.** In A's tray photos, overlapping screws produce extra boxes over the pile (false positives) or merge two screws into one box.
-3. **Round head-like objects.** Nuts, plastic caps and coin-like shapes get boxed. B taught "a round head seen from above is a screw", because upright socket-cap screws show only their head.
-4. **Long thin screws on plain backgrounds and close-ups.** Not represented in training at all.
-5. **Label noise.** Part of the remaining "errors" in B and C are imperfect labels, not model mistakes.
+1. **Dense piles.** In D's heaps of bolts and in A's tray, touching screws produce extra or merged boxes.
+2. **Very small screws in wide shots.** C's photos show a whole table from ~1.5–2 m; short screws are 10–15 px after resizing to 640 and are often missed (C recall 0.83).
+3. **Round objects that are not nuts.** Plastic caps and coin-like shapes can still be boxed; nuts and washers are now mostly ignored because thousands of them were in training.
+4. **Large close-ups.** When one screw fills the frame, the box often covers only the thread or the head.
+5. **Label noise.** Some remaining "errors" are imperfect labels (head-only or missing boxes), not model mistakes.
 
 ## 6. Next steps
 
 **With more time:**
 
-1. **Take my own photos.** 150+ phone photos of desks at 30–100 cm with nails, nuts, washers, coins and paper clips, labelled by hand. This is the biggest gap: no training source has nails, paper clips or long thin screws on paper.
-2. **Hard-negative mining.** Run the model on screw-free desk photos and add every false positive (nuts, caps, coins) as background.
-3. **Hand-check the 268 dropped B images** and put the correctly labelled ones back.
-4. **Tiling (SAHI-style) for wide 12 MP shots.** With 115 ms per JPEG, two tiles plus the full view fit the budget; four tiles would need INT8.
-5. **INT8 static quantisation** with calibration images, then measure speed and mAP before and after.
+1. **Take my own photos.** 150+ phone photos of desks at 30–100 cm with nails, nuts, washers, coins, paper clips, pens and keys, labelled by hand. Nails, paper clips, pens and keys are still missing from the training data.
+2. **Hard-negative mining:** run the model on screw-free desk photos and add every false positive as background.
+3. **Tiling (SAHI-style) for wide 12 MP shots.** With ~115 ms per JPEG, two tiles plus the full view fit the budget.
+4. **INT8 static quantisation** with calibration images, then measure speed and mAP before and after.
 
 **For a live video feed on real edge hardware:**
 
-* Run on the device's NPU or GPU (TensorRT, RKNN, Hailo, Core ML) in INT8 instead of the CPU.
+* Run on the device's NPU or GPU (TensorRT, RKNN, Hailo, Core ML) in INT8.
 * Use a 416–512 input and detect on every Nth frame, with a light tracker (ByteTrack) in between so each screw keeps its ID and the count does not flicker.
-* Decode frames in hardware and avoid copies; budget per frame instead of per image.
-* Smooth the count over a short window and only report it once it is stable.
+* Decode frames in hardware and avoid copies; budget per frame, not per image.
+* Smooth the count over a short window and report it only once it is stable.
 
 ## Tools used
 
-The project was built with Claude (Anthropic) as an AI assistant. It found the datasets, wrote all code, ran the training on a 2-CPU cloud machine, checked label samples, and drafted this write-up. Every number above comes from a script in this repository.
+Built with Claude (Anthropic) as an AI assistant. It found and downloaded the datasets, wrote all code, ran the v1 training on a 2-CPU cloud machine and the v2 training on a free Google Colab GPU, checked label samples, and drafted this write-up. Every number above comes from a script in this repository.

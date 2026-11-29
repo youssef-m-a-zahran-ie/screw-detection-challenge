@@ -10,7 +10,8 @@ ap.add_argument("--root", default="data/screws")
 ap.add_argument("--imgsz", type=int, default=640)
 a = ap.parse_args()
 root = os.path.abspath(a.root)
-subsets = {"all": "", "A_counting_screws": "a_", "B_screwdetect": "b_", "C_bolts_washers": "c_"}
+subsets = {"all": "", "A_counting_screws": "a_", "B_screwdetect": "b_", "C_bolts_washers": "c_",
+           "D_screw_nut_bolt": "d_", "E_screw_nut_washer": "e_", "F_screws_and_nuts": "f_"}
 res = {}
 for name, pre in subsets.items():
     imgs = sorted(glob.glob(f"{root}/images/val/{pre}*.jpg"))

@@ -50,7 +50,7 @@ The page also shows the time of each step.
 
 ## Results in one line
 
-Validation mAP@0.5 0.96 (precision 0.94, recall 0.95), about 115 ms per 12 MP JPEG on 2 CPU cores, 10.7 MB model, about 220 MB peak memory. Details and limits in [WRITEUP.md](WRITEUP.md).
+Version 2: validation mAP@0.5 0.96 on 539 held-out images full of nuts and washers (precision 0.95, recall 0.93; v1 scored 0.51 on the same set), about 115 ms per 12 MP JPEG on 2 CPU cores, 10.7 MB model, about 220 MB peak memory. Details, the v1 → v2 story and the limits are in [WRITEUP.md](WRITEUP.md).
 
 ## Repository layout
 
@@ -61,11 +61,14 @@ Validation mAP@0.5 0.96 (precision 0.94, recall 0.95), about 115 ms per 12 MP JP
 | `app/detector.py` | Pre-processing, ONNX Runtime session, NMS (NumPy only, no PyTorch at inference) |
 | `app/static/index.html` | The page: upload, boxes drawn on canvas, count, timings, click to enlarge |
 | `models/screw_yolo11n.onnx` | **The exact model file the app loads** (FP32, 640×640 input) |
+| `models/screw_v2_best.pt` | The same model before ONNX export (for retraining or re-export) |
 | `models/labeler_d1.pt` | Helper model used only to fix source-B labels (see WRITEUP) |
 | `training/get_data.sh` | Downloads both source datasets at pinned commits and builds `data/screws` |
 | `training/prepare_data.py` | Merges the sources into one class, resizes, makes the leakage-safe split |
 | `training/fix_head_boxes.py` | Model-assisted fix of head-only boxes in source B |
 | `training/flag_incomplete.py` | Moves source-B images that still have unlabelled screws out of the set |
+| `training/add_roboflow_source.py` | Adds a Roboflow YOLOv8 export (boxes or polygons), keeping only screw classes |
+| `training/colab_train.sh` | The exact GPU training run used for v2 (Colab T4, 60 epochs) |
 | `training/train.py` | Fine-tuning script (Ultralytics) |
 | `training/export.py` | Export to ONNX |
 | `training/evaluate.py` | Precision, recall, mAP@0.5 on the validation split, using the ONNX file |
@@ -76,24 +79,37 @@ Validation mAP@0.5 0.96 (precision 0.94, recall 0.95), about 115 ms per 12 MP JP
 
 ## Retrain from scratch
 
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r training/requirements.txt
+**Fastest: the exact merged dataset is on the `dataset` branch.** On a Colab GPU runtime:
 
-bash training/get_data.sh                                   # -> data/screws (1068 images) + data/d1only
-python training/train.py --data data/d1only/data.yaml --epochs 12 --name labeler_d1   # helper model (or reuse models/labeler_d1.pt)
-python training/fix_head_boxes.py --labeler models/labeler_d1.pt   # widen head-only boxes in source B
-python training/flag_incomplete.py                          # move source-B images with unlabelled screws out
-python training/train.py --epochs 14 --imgsz 640 --batch 8 --name screw_y11n          # CPU ok, GPU faster (--device 0)
-python training/export.py --weights runs/detect/runs/screw_y11n/weights/best.pt
-python training/evaluate.py
+```bash
+!git clone -q --depth 1 -b dataset https://github.com/youssef-m-a-zahran-ie/screw-detection-challenge d && bash d/colab_train.sh
+```
+
+That is the run that produced v2 (YOLO11n from COCO weights, 60 epochs, 640 px, batch 32, about 35 minutes on a T4). Then, on any machine:
+
+```bash
+pip install -r training/requirements.txt
+python training/export.py --weights screw_v2_best.pt          # -> models/screw_yolo11n.onnx
+python training/evaluate.py                                   # needs data/screws (the dataset branch's data/ folder)
 python training/failure_cases.py
+python training/ood_test.py
 python benchmark.py --images data/screws/images/val
 ```
 
-`get_data.sh` also builds `data/d1only` (source A only) for the labeler.
+**Rebuilding the dataset from the original sources:**
 
-How the shipped model was actually trained: 2 epochs from COCO-pretrained `yolo11n.pt`, then the run was interrupted and continued for 12 more epochs from that checkpoint (`--weights last.pt --epochs 12`, close-mosaic for the last 3), on 2 CPU cores. A single 14-epoch run reproduces it closely.
+```bash
+bash training/get_data.sh                                     # sources A, B, C (GitHub, pinned commits) -> data/screws + data/d1only
+python training/train.py --data data/d1only/data.yaml --epochs 12 --name labeler_d1   # or reuse models/labeler_d1.pt
+python training/fix_head_boxes.py --labeler models/labeler_d1.pt
+python training/flag_incomplete.py
+# sources D, E, F: download from Roboflow Universe as YOLOv8 (free sign-in), then
+python training/add_roboflow_source.py --src <screw-nut-bolt v1> --prefix d_ --keep 0,2
+python training/add_roboflow_source.py --src <Screw - Nut - Washer v1, 900/150 subset> --prefix e_ --keep 1
+python training/add_roboflow_source.py --src <Screws and nuts v1> --prefix f_ --keep 1
+```
+
+v1 (the first submission) was trained on sources A–C only, on 2 CPU cores (2 epochs from COCO, then 12 more from that checkpoint).
 
 ## Data and licences
 
@@ -102,8 +118,11 @@ How the shipped model was actually trained: 2 epochs from COCO-pretrained `yolo1
 | A. "Counting Screws" v8, Roboflow Universe, by capjamesg ([page](https://universe.roboflow.com/capjamesg/counting-screws)). Mirror used: [30002672/YOLO-V11-screw-detection @70dc239](https://github.com/30002672/YOLO-V11-screw-detection) | 387 top-down photos of machine screws in a tray, whole-screw boxes | CC BY 4.0 |
 | B. [Abhishek8857/ScrewDetect @d3bcdd3](https://github.com/Abhishek8857/ScrewDetect), `data/processed/all` | 431 photos of socket-cap (Allen) machine screws M4 to M16 on desks, with washers, nuts, eye bolts, glasses, keyboards. Its two classes (new / rusted) are merged into `screw` | MIT |
 | C. "bolts-washers" v3, Roboflow Universe ([page](https://universe.roboflow.com/screwdetector-zc07z/bolts-washers/dataset/3)). Mirror used: [3bsalam-1/Screw-Detector @9c604e2](https://github.com/3bsalam-1/Screw-Detector), `data/raw` | 250 photos (1920×1080) of bolts and machine screws on tables, with washers, bottles and boxes. Only the `Bolt` class is kept; washers and bottles stay as unlabelled look-alikes | MIT |
+| D. "screw-nut-bolt" v1, Roboflow Universe ([page](https://universe.roboflow.com/logesh-s-workspace/screw-nut-bolt/dataset/1)) | 1,300 photos of bolts and screws lying on a white surface, and piles of hex nuts and washers. `bolt` and `screw` kept; nuts stay as unlabelled negatives | CC BY 4.0 |
+| E. "Screw - Nut - Washer" v1, Roboflow Universe ([page](https://universe.roboflow.com/alexiss-workspace-fznnn/screw-nut-washer-zyrsr/dataset/1)) | Random 1,050 of 3,532 close-ups of screws, nuts and washers. `Screw` kept | CC BY 4.0 |
+| F. "Screws and nuts" v1, Roboflow Universe ([page](https://universe.roboflow.com/zians-workspace/screws-and-nuts-k7why/dataset/1)) | 141 photos of socket-cap screws lying next to hex nuts in a dark tray. `Screws` kept | CC BY 4.0 |
 
-No photos were scraped from the web. The dataset is not committed to the repo, to keep it small; `training/get_data.sh` rebuilds it exactly from the pinned commits.
+No photos were scraped from the web. The merged dataset (images and labels, 3,291 images) is on the `dataset` branch of this repository, so `main` stays small.
 
 ## Model and code licences
 
@@ -113,5 +132,5 @@ No photos were scraped from the web. The dataset is not committed to the repo, t
 ## Tools used
 
 The whole project was built with an AI assistant (Claude, by Anthropic).
-It found the public datasets, wrote the data, training, export and app code, ran the training on a 2-CPU Linux machine, and drafted these documents.
+It found and downloaded the public datasets, wrote the data, training, export and app code, ran v1's training on a 2-CPU Linux machine and v2's on a free Google Colab GPU, and drafted these documents.
 All numbers in WRITEUP.md come from scripts in this repo.
