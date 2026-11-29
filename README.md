@@ -6,6 +6,8 @@ It runs within 2 CPUs and 1 GB RAM, with no network.
 
 The design choices and the results are in [WRITEUP.md](WRITEUP.md).
 
+![The app: drag and drop images, boxes with confidence, screw count and timings per image](docs/ui.png)
+
 ## Build and run (same commands as the brief)
 
 ```bash
@@ -38,12 +40,12 @@ docker exec $(docker ps -q --filter ancestor=submission) \
 
 It prints the model name, its size and the input size.
 
-1. Pick one or several images (JPEG or PNG, up to 12 MP) and press **Detect screws**.
+1. Drag and drop one or several images (JPEG or PNG, up to 12 MP) onto the page, click to browse, or paste with Ctrl+V. Detection starts right away; **Detect screws** runs it again, for example after changing the confidence slider.
 2. Each image shows a box around every detected screw with its confidence (`screw 0.91`), the screw count and the inference time in ms.
 3. With several images, the page shows the average inference time, with the first image left out as warm-up.
-4. Click any result to see it at full resolution. Press Esc or click again to close it.
+4. Click any result to open it full screen; switch between fit-to-screen and actual size, and use ← / → to move between images. Esc closes it.
 
-The confidence threshold can be changed on the page. The default is 0.35.
+The confidence threshold can be changed with the slider. The default is 0.35. The page is fully self-contained (no web fonts or CDNs), so it works with no network.
 
 **What "inference time" means here:** it covers everything after the upload has arrived: JPEG/PNG decode, resize, the model, and NMS.
 The page also shows the time of each step.
