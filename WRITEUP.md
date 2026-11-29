@@ -130,6 +130,17 @@ Out of distribution v2 is clearly better than v1, but still far from its validat
 4. **Large close-ups.** When one screw fills the frame, the box often covers only the thread or the head.
 5. **Label noise.** Some remaining "errors" are imperfect labels (head-only or missing boxes), not model mistakes.
 
+### Tried and rejected: synthetic copy-paste images (v3)
+
+After v2 I tried to close the out-of-distribution gap without new photos. Screws were cut out of the training images and pasted onto new backgrounds, following the copy-paste augmentation idea of Ghiasi et al. 2021 (`make_synthetic.py` and the `s_*` images on the `dataset` branch). The model was then fine-tuned from v2 on real plus synthetic images.
+
+| | v2 (kept) | v3, epoch 1 |
+| --- | --- | --- |
+| Validation mAP@0.5 (same 539 real images) | **0.961** | 0.945 |
+| Validation mAP@0.5:0.95 | **0.727** | 0.617 |
+
+v3 was worse on every validation source. On a catalog-style test image it was also unstable: 19, then 13, then 0 boxes after epochs 1, 2 and 3. The pasted screws have sharp cut edges and lighting that does not match the background, so the model partly learns to find paste artefacts instead of screws. I discarded v3, and the app ships v2. The lesson matches next step 1: the missing piece is real in-domain photos, not more synthetic variety.
+
 ## 6. Next steps
 
 **With more time:**
